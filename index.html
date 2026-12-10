@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لـ Tantoniii — عد تنازلي لـ 3 يناير 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff1f5;
+      --bg-2: #ffe4e6;
+      --bg-3: #fce7f3;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(244, 114, 182, 0.28);
+      --text-main: #3b1929;
+      --text-muted: #7c4a60;
+      --accent: #e11d48;
+      --accent-dark: #be123c;
+      --accent-soft: #ffe4e6;
+      --shadow: 0 22px 55px rgba(190, 24, 93, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      background-size: 200% 200%;
+      animation: bgShift 13s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      color: rgba(225, 29, 72, 0.15);
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.85) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-112vh) scale(1.18) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 550px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 30px;
+      padding: 34px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4.2vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .target-date {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+
+    .time-box {
+      background: #ffffff;
+      border: 1px solid rgba(244, 114, 182, 0.24);
+      border-radius: 20px;
+      padding: 15px 6px;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .time-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .num {
+      font-size: clamp(1.45rem, 4.4vw, 2.15rem);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      margin-top: 5px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(244, 114, 182, 0.2);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #ffe4e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fb7185, #e11d48);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .message-box {
+      background: rgba(255, 241, 242, 0.9);
+      border-right: 4px solid var(--accent);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    .message-box p {
+      font-size: 1.02rem;
+      line-height: 1.88;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .btn-love {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.24);
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn-love:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-love:active {
+      transform: scale(0.98);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 440px) {
+      .card {
+        padding: 26px 16px;
+        border-radius: 22px;
+      }
+
+      .grid {
+        gap: 8px;
+      }
+
+      .time-box {
+        padding: 13px 4px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="hearts-layer" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="badge">♡ عدّاد اللحظات الحلوة</div>
+    <h1 id="page-title">لـ Tantoniii.. عد تنازلي لـ 3 يناير 2027</h1>
+    <p class="target-date">الموعد المنتظر: 3 يناير 2027 — الساعة 12:00 منتصف الليل</p>
+
+    <section class="grid" aria-label="العد التنازلي">
+      <div class="time-box">
+        <div class="num" id="days">00</div>
+        <div class="label">يوم</div>
+      </div>
+      <div class="time-box">
+        <div class="num" id="hours">00</div>
+        <div class="label">ساعة</div>
+      </div>
+      <div class="time-box">
+        <div class="num" id="minutes">00</div>
+        <div class="label">دقيقة</div>
+      </div>
+      <div class="time-box">
+        <div class="num" id="seconds">00</div>
+        <div class="label">ثانية</div>
+      </div>
+    </section>
+
+    <section class="progress-wrap" aria-label="نسبة التقدم">
+      <div class="progress-header">
+        <span>قربنا أكتر من اليوم المنتظر</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="message-box">
+      <p id="romantic-message"></p>
+    </section>
+
+    <button type="button" class="btn-love" id="next-msg-btn">كلمة حلوة كمان ♥</button>
+
+    <p class="footer-note">افتحي الصفحة من متصفح الموبايل واختاري «إضافة إلى الشاشة الرئيسية» عشان تفضل قدامك دايماً.</p>
+  </main>
+
+  <script>
+    const GIRLFRIEND_NAME = 'Tantoniii';
+
+    // التاريخ المستهدف: 3 يناير 2027 الساعة 00:00:00 بالتوقيت المحلي
+    const targetDate = new Date(2027, 0, 3, 0, 0, 0).getTime();
+
+    // تاريخ بداية لحساب شريط التقدم
+    const startDate = new Date(2026, 11, 1, 0, 0, 0).getTime();
+
+    const messages = [
+      `يا ${GIRLFRIEND_NAME}، حطّيتلك العداد ده قدام عينك عشان كل يوم يعدّي يقرّبنا أكتر من 3 يناير 2027.. وجودك في يومي بيخلي كل لحظة أحلى.`,
+      `كل ثانية بتعدّي على العداد ده بتفكرني إني مستني يوم 3 يناير 2027 بكل حب ولهفة.. ربنا يخليكي ليا دايماً يا ${GIRLFRIEND_NAME}.`,
+      `مهما كان فاضل قد إيه على 3 يناير 2027، كل يوم بيعدّي وحبك في قلبي بيزيد أكتر.. خليكي دايماً مبتسمة يا ${GIRLFRIEND_NAME}.`,
+      `عملتلك العداد ده عشان كل ما تبصي على موبايلك تفتكري إن فيه حد بيحبك وبيستنى اللحظات الحلوة معاكي بكل قلبه يا ${GIRLFRIEND_NAME}.`
+    ];
+
+    let msgIndex = 0;
+
+    const titleEl = document.getElementById('page-title');
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const messageEl = document.getElementById('romantic-message');
+    const progressFillEl = document.getElementById('progress-fill');
+    const progressPercentEl = document.getElementById('progress-percent');
+    const nextMsgBtn = document.getElementById('next-msg-btn');
+
+    titleEl.textContent = `لـ ${GIRLFRIEND_NAME}.. عد تنازلي لـ 3 يناير 2027`;
+    messageEl.textContent = messages[0];
+
+    nextMsgBtn.addEventListener('click', () => {
+      msgIndex = (msgIndex + 1) % messages.length;
+      messageEl.textContent = messages[msgIndex];
+    });
+
+    function padZero(value) {
+      return String(value).padStart(2, '0');
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      const totalSpan = Math.max(targetDate - startDate, 1);
+      const elapsed = Math.min(Math.max(now - startDate, 0), totalSpan);
+      const percent = ((elapsed / totalSpan) * 100).toFixed(1);
+
+      progressFillEl.style.width = `${percent}%`;
+      progressPercentEl.textContent = `${percent}%`;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        progressFillEl.style.width = '100%';
+        progressPercentEl.textContent = '100%';
+        messageEl.textContent = `وأخيراً جه يوم 3 يناير 2027.. يوم مميز وجميل بوجودك وضحكتك يا ${GIRLFRIEND_NAME}.`;
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = padZero(days);
+      hoursEl.textContent = padZero(hours);
+      minutesEl.textContent = padZero(minutes);
+      secondsEl.textContent = padZero(seconds);
+    }
+
+    function spawnHearts() {
+      const layer = document.getElementById('hearts-layer');
+      const count = 14;
+
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = '♥';
+        heart.style.left = `${(i * 7.2 + (i % 3) * 2) % 96}%`;
+        heart.style.fontSize = `${16 + (i % 4) * 6}px`;
+        heart.style.animationDuration = `${11 + (i % 5) * 2.5}s`;
+        heart.style.animationDelay = `${(i % 6) * 1.6}s`;
+        layer.appendChild(heart);
+      }
+    }
+
+    updateCountdown();
+    spawnHearts();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
